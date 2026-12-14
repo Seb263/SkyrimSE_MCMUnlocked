@@ -47,5 +47,11 @@ namespace Events
 
 		static void ProcessInputHookTemplate(RE::BSTEventSource<RE::InputEvent*>* dispatcher,RE::InputEvent* const* eventList);
 		inline static REL::Relocation<decltype(ProcessInputHookTemplate)> _processInputHook;
+
+		// The input hook runs where the game polls input (main loop or input job), without the UI locks: the Journal
+		// movie is read in UI tasks.
+		static void StartAction(RE::BSTEventSource<RE::InputEvent*>* dispatcher, RE::InputEvent* const* eventList, void (*a_start)());
+		inline static std::atomic<bool> _configPanelActive{ false };
+		inline static std::atomic<bool> _configPanelCheckQueued{ false };
 	};
 }
