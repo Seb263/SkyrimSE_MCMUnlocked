@@ -109,6 +109,11 @@ namespace Papyrus
 		return ModCore::Main::GetMarkerFromModID(a_modID.c_str());
 	}
 	
+	bool IsConfigMissing(RE::StaticFunctionTag*, RE::TESQuest* a_menu)
+	{
+		return !a_menu || a_menu->GetFormID() == 0;
+	}
+
 	void UpdateMenuModNames(RE::StaticFunctionTag*)
 	{
 		if (!ModData::modStatus) return;
@@ -128,6 +133,7 @@ namespace Papyrus
 		vm->RegisterFunction("GetModNameFromModID", "MCMUnlocked", GetModNameFromModID);
 		vm->RegisterFunction("GetMarkerFromModID", "MCMUnlocked", GetMarkerFromModID);
 		vm->RegisterFunction("UpdateMenuModNames", "MCMUnlocked", UpdateMenuModNames);
+		vm->RegisterFunction("IsConfigMissing", "SKI_ConfigManager", IsConfigMissing);
 
 		// NOTE : NativeLatentFunction.h needs to be patched :
 		// From "this->_retType = GetRawType<latentR>()" to "this->_retType = GetRawType<latentR>()()"
