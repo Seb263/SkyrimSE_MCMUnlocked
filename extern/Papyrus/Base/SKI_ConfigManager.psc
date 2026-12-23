@@ -262,6 +262,9 @@ function ForceReset()
     SendModEvent("SKICP_configManagerReady")
 endFunction
 
+
+bool function IsConfigMissing(Quest a_menu) global native
+
 Function CleanUp()
     GotoState("BUSY")
 
@@ -277,7 +280,8 @@ Debug.MessageBox("The 'MCM-Unlocked.dll' file was not found/loaded. This file is
         String modID = MCMUnlocked.GetModIDFromConfigID(i)
         SKI_ConfigBase config = MCMUnlocked.GetConfigBase(modID)
 
-        If (config == None || config.GetFormID() == 0)
+        ; Don't call the menu itself: one that waits for this script's OnInit stays locked, and neither would ever return
+        If (config == None || IsConfigMissing(config as Quest))
             If (!MCMUnlocked.UnregisterMarker(modID))
                 i += 1
             EndIf
